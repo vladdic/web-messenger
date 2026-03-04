@@ -1,0 +1,71 @@
+@import './variables.scss';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: $color-bg;
+  color: $color-text;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font: inherit;
+}
+
+input,
+textarea {
+  font: inherit;
+}
+
+.app-root {
+  display: flex;
+  height: 100vh;
+  background: radial-gradient(circle at top, #111827 0, #020617 50%, #020617 100%);
+}
+
+.app-sidebar {
+  width: $sidebar-width;
+  min-width: 260px;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  background: $color-bg-light;
+  border-right: 1px solid $color-border;
+}
+
+.app-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.scroll-y {
+  overflow-y: auto;
+}
+
+@media (max-width: 768px) {
+  .app-root {
+    flex-direction: column;
+  }
+
+  .app-sidebar {
+    width: 100%;
+    max-width: none;
+    border-right: none;
+    border-bottom: 1px solid $color-border;
+  }
+}
+
